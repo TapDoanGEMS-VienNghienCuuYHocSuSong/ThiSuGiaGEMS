@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Bài thi cuối khóa Sứ giả GEMS – Lan tỏa giá trị</title>
+  <link rel="icon" type="image/png" href="assets/logo_gems_goc.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --gems-font: "Be Vietnam Pro", "Noto Sans", Arial, Helvetica, sans-serif;
+      --ocean-deep: #001F5C;
+      --ocean-mid: #0057B8;
+      --ocean-bright: #0098EB;
+      --royal: #1C00CC;
+      --gold: #D7AE4D;
+      --gold-dark: #9B7014;
+      --pale: #EFFAFF;
+      --ink: #132C4A;
+      --muted: #456280;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      color: var(--ink);
+      font: 16px/1.55 var(--gems-font);
+      background:
+        radial-gradient(ellipse at 92% 4%, #d3f3ff 0%, transparent 42%),
+        radial-gradient(ellipse at 6% 18%, #e4f5ff 0%, transparent 38%),
+        linear-gradient(175deg, #f3fbff 0%, #eaf7ff 56%, #fffdf6 100%);
+      min-height: 100vh;
+    }
+    [hidden] { display: none !important; }
+    button, input, select, textarea { font-family: inherit; touch-action: manipulation; }
+
+    /* Header & Shell */
+    .shell {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px clamp(12px, 3vw, 28px) 52px;
+    }
+    .hero { text-align: center; margin: 4px auto 24px; }
+    .hero-home { display: inline-block; text-decoration: none; }
+    .logo {
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      filter: drop-shadow(0 6px 14px rgba(0, 87, 184, 0.16));
+    }
+    .brand {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--ocean-mid);
+      margin: 0 0 6px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 40px);
+      line-height: 1.22;
+      margin: 0 0 8px;
+      color: var(--gold-dark);
+      font-weight: 900;
+      text-shadow: 1px 2px 0 #f8ecc7;
+    }
+    .hero h2 {
+      font-size: clamp(18px, 3.2vw, 24px);
+      margin: 0;
+      font-weight: 800;
+      color: var(--ocean-deep);
+    }
+
+    /* Card */
+    .card {
+      background: #ffffff;
+      border: 1px solid #d4eaf7;
+      border-top: 5px solid var(--gold);
+      border-radius: 24px;
+      padding: clamp(18px, 4vw, 36px);
+      box-shadow: 0 16px 38px rgba(0, 62, 130, 0.10), 0 4px 0 #c1dfee;
+    }
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      justify-content: center;
+      margin: 0 0 22px;
+    }
+    .facts span {
+      background: linear-gradient(180deg, #f3fbff, #e6f5ff);
+      border: 1px solid #c3e4f8;
+      color: var(--ocean-deep);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(20px, 3vw, 25px);
+      font-weight: 800;
+      color: var(--ocean-mid);
+      margin: 0 0 16px;
+    }
+    .ref-banner {
+      background: linear-gradient(135deg, #edf8ff 0%, #fffaf0 100%);
+      border: 1px solid #d7c083;
+      border-radius: 14px;
+      padding: 11px 16px;
+      margin: 0 0 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ocean-deep);
+      text-align: center;
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ocean-deep);
+      margin: 0 0 6px;
+    }
+    .req { color: #c42323; }
+    input[type="text"], input[type="tel"], input[type="email"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #c0dce9;
+      border-radius: 12px;
+      font-size: 15px;
+      color: var(--ink);
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--ocean-mid);
+      box-shadow: 0 0 0 3px rgba(0, 152, 235, 0.20);
+    }
+    .hint { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
+    .hint.warn { color: #b45309; font-weight: 700; }
+
+    /* Autocomplete Đại sứ */
+    .ac-wrap { position: relative; }
+    .ac-list {
+      position: absolute;
+      left: 0; right: 0; top: calc(100% + 4px);
+      z-index: 40;
+      max-height: 240px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1.5px solid #9ccce8;
+      border-radius: 12px;
+      box-shadow: 0 14px 30px rgba(0, 40, 95, 0.16);
+      padding: 4px;
+    }
+    .ac-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .ac-item:active, .ac-item.active { background: #e8f4ff; color: var(--royal); }
+    @media (hover: hover) and (pointer: fine) {
+      .ac-item:hover { background: #eef7ff; color: var(--royal); }
+    }
+
+    .group {
+      border: 1px solid #d0e6f2;
+      border-radius: 16px;
+      padding: 14px 16px 16px;
+      margin: 18px 0 0;
+      background: #f8fcff;
+    }
+    .group legend {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ocean-mid);
+      padding: 0 8px;
+    }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary {
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-mid) 55%, var(--ocean-bright) 100%);
+      box-shadow: 0 5px 0 #002975, 0 10px 20px rgba(0, 87, 184, 0.26);
+    }
+    .btn-secondary {
+      color: var(--ocean-deep);
+      background: #e7f4fc;
+      box-shadow: 0 4px 0 #aac8dc;
+    }
+    .btn-primary:active, .btn-secondary:active { transform: translateY(2px); }
+    .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.55; cursor: wait; }
+    .form-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 22px;
+    }
+    .form-actions .btn-primary { width: 100%; max-width: 380px; }
+
+    /* Status message */
+    .message {
+      margin: 14px 0 0;
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #b42318;
+      min-height: 22px;
+    }
+    .message:empty { display: none; }
+    .message[data-state="ok"] { color: var(--ocean-mid); }
+
+    /* =====================================================================
+       MÀN HÌNH LÀM BÀI - TRIỆT TIÊU 100% LỖI STICKY HOVER & CHỌN 2 ĐÁP ÁN
+       ===================================================================== */
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      color: var(--ocean-mid);
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .meta-badge {
+      background: #eef7ff;
+      border: 1px solid #cbe5f8;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    #timer {
+      white-space: nowrap;
+      margin-left: auto;
+      background: #fff8e6;
+      border: 1px solid #ebd290;
+      color: var(--gold-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    #timer.urgent {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    .bar {
+      height: 8px;
+      border-radius: 999px;
+      background: #e7f1f7;
+      overflow: hidden;
+      margin: 14px 0 18px;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--ocean-mid), var(--gold));
+      width: 100%;
+      transition: width 0.25s linear;
+    }
+    #question {
+      font-size: clamp(19px, 3.4vw, 24px);
+      line-height: 1.42;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      margin: 0 0 18px;
+      outline: none;
+    }
+    .answers {
+      display: grid;
+      gap: 12px;
+    }
+    .option {
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #cfe4f3;
+      border-radius: 14px;
+      width: 100%;
+      padding: 14px 16px;
+      color: var(--ink);
+      font-size: 15.5px;
+      font-weight: 600;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      outline: none;
+    }
+    /* CHỈ ÁP DỤNG HOVER TRÊN MÁY TÍNH CÓ CHUỘT - TUYỆT ĐỐI KHÔNG DÍNH TRÊN ZALO / IPHONE */
+    @media (hover: hover) and (pointer: fine) {
+      .option:hover:not(:disabled):not(.is-selected) {
+        border-color: #79bde8;
+        background: #f7fcff;
+      }
+    }
+    .opt-radio {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border-radius: 50%;
+      border: 2px solid #9abed8;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: transparent;
+      transition: all 0.12s ease;
+    }
+    .opt-letter {
+      flex-shrink: 0;
+      color: var(--ocean-mid);
+      font-weight: 900;
+    }
+    .opt-text { min-width: 0; overflow-wrap: anywhere; }
+
+    /* Trạng thái ĐANG CHỌN: tương phản tuyệt đối, duy nhất 1 đáp án */
+    .option.is-selected {
+      border-color: var(--royal) !important;
+      background: #eaf1ff !important;
+      box-shadow: 0 0 0 2px rgba(28, 0, 204, 0.16);
+    }
+    .option.is-selected .opt-radio {
+      border-color: var(--royal);
+      background: var(--royal);
+      color: #ffffff;
+    }
+    .option.is-selected .opt-letter { color: var(--royal); }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .selected-indicator {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ocean-mid);
+    }
+
+    /* Thẻ thông báo kết quả 576 x 723 chuẩn GEMS */
+    .result-stage { width: 100%; margin: 0 auto; text-align: center; }
+    .result-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 576px;
+      height: 723px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .result-artboard {
+      position: absolute;
+      left: 0; top: 0;
+      width: 576px;
+      height: 723px;
+      background: #edfaff;
+      text-align: center;
+      transform-origin: top left;
+      color: #173454;
+      font-family: var(--gems-font);
+    }
+    .result-frame {
+      position: absolute;
+      inset: 12px 16px;
+      background: #ffffff;
+      border: 1px solid #b7e5f5;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .result-frame:before {
+      content: "";
+      position: absolute;
+      top: -1px; left: -1px; right: -1px;
+      height: 24px;
+      border: 4px solid #D7AE4D;
+      border-bottom: 0;
+      border-radius: 20px 20px 0 0;
+    }
+    .result-artboard > p, .result-artboard > h2 {
+      position: absolute;
+      left: 38px;
+      width: 500px;
+      padding: 0; margin: 0;
+      line-height: 1.25;
+    }
+    .result-artboard .result-logo { position: absolute; top: 28px; left: 233px; width: 110px; height: 110px; object-fit: contain; }
+    .result-artboard .result-brand { top: 145px; height: 27px; font-size: 20px; font-weight: 800; color: #173454; }
+    .result-artboard .result-title { top: 179px; height: 39px; font-size: 31px; font-weight: 900; color: #bd922c; }
+    .result-artboard .result-level { top: 219px; height: 24px; font-size: 19px; font-weight: 800; color: #173454; }
+    .result-artboard .result-course { top: 252px; height: 46px; display: flex; align-items: center; justify-content: center; font-size: 23px; font-weight: 800; color: #214bff; overflow-wrap: anywhere; }
+    .result-artboard .result-greeting { top: 299px; height: 33px; font-size: 25px; font-weight: 900; color: #075a91; }
+    .result-artboard .result-name { top: 332px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 27px; font-weight: 900; color: #173454; overflow-wrap: anywhere; }
+    .result-artboard .score {
+      position: absolute; left: 215.5px; top: 379.5px; isolation: isolate;
+      display: flex; align-items: center; justify-content: center;
+      width: 145px; height: 145px; border-radius: 50%;
+      background: conic-gradient(#89d7f9 var(--score-angle, 0deg), #d6f3ff 0);
+      box-shadow: 0 0 12px #89d7f955;
+      font-size: 55px; line-height: 1; font-weight: 900; color: #1C00CC;
+    }
+    .result-artboard .score:before { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: #ffffff; z-index: -1; }
+    .result-artboard .score-small { font-size: 46px; }
+    .result-artboard .result-detail { top: 535px; height: 25px; font-size: 19px; font-weight: 800; color: #173454; }
+    .result-artboard .result-threshold { top: 564px; height: 20px; font-size: 15px; font-weight: 500; color: #173454; }
+    .result-artboard .result-status {
+      left: 50%; top: 591px; width: max-content; max-width: 500px; height: 43px;
+      transform: translateX(-50%); display: flex; align-items: center; justify-content: center;
+      gap: 10px; border-radius: 22px; padding: 0 22px;
+      background: #d7f3ff; font-size: 20px; font-weight: 900; color: #194af7;
+    }
+    .result-artboard .result-check {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%;
+      background: #164dff; color: #ffffff; font-size: 20px; line-height: 1;
+    }
+    .result-artboard .result-download {
+      position: absolute; left: 146px; top: 653px;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      width: 284px; height: 46px; border-radius: 12px; border: 0;
+      font-size: 21px; font-weight: 800; color: #ffffff; cursor: pointer;
+      background: linear-gradient(180deg, #248aff 0%, #075cff 55%, #0343d2 100%);
+      box-shadow: inset 0 1px 2px #9bddff, 0 4px 0 #023dbb, 0 7px 15px #1071ff40;
+    }
+    .result-support { margin: 20px auto 0; max-width: 576px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .result-note { font-size: 14px; color: var(--muted); margin: 0; }
+    .result-btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; }
+
+    /* Center-Screen Popup Modal (Chuẩn GEMS z-160) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(6, 30, 66, 0.65);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      position: relative;
+      width: min(100%, 520px);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      background: linear-gradient(180deg, #f4fbff 0%, #ffffff 30%);
+      border-top: 6px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px 22px 22px;
+      box-shadow: 0 24px 70px rgba(0, 26, 68, 0.45);
+      text-align: center;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid #c3dceb;
+      background: #ffffff;
+      color: var(--ocean-deep);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-title { font-size: 21px; font-weight: 900; color: var(--ocean-deep); margin: 0 0 10px; }
+    .modal-body { font-size: 15px; color: var(--ink); margin: 0 0 16px; line-height: 1.55; }
+    .modal-textarea {
+      width: 100%;
+      min-height: 155px;
+      padding: 12px;
+      border: 1.5px solid #c0dce9;
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--ink);
+      margin: 0 0 14px;
+      resize: vertical;
+    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .modal-actions button { flex: 1; min-width: 140px; }
+
+    /* Footer chuẩn GEMS - LIMES 4 kênh */
+    .gems-footer {
+      margin-top: 38px;
+      padding: 22px 16px;
+      border-top: 1px solid #cfe4f2;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .footer-brand { font-weight: 800; color: var(--ocean-deep); margin: 0 0 12px; }
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #cce3f3;
+      color: var(--ocean-deep);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 2px 6px rgba(0, 50, 110, 0.06);
+    }
+    .social-pill svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    @media (max-width: 680px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .shell { padding: 14px 12px 36px; }
+      .card { padding: 18px 15px; border-radius: 18px; }
+      .logo { width: 84px; height: 84px; }
+      .foot { flex-direction: column; align-items: stretch; }
+      .foot button { width: 100%; }
+      .selected-indicator { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <a class="hero-home" href="./" aria-label="Trang chủ Bài thi Sứ giả GEMS">
+        <img id="heroLogo" class="logo" src="assets/logo_gems_goc.png" alt="Logo Tập đoàn GEMS">
+      </a>
+      <p class="brand">TẬP ĐOÀN GEMS</p>
+      <h1>Bài thi cuối khóa Sứ giả GEMS</h1>
+      <h2 id="courseSubtitle">Sứ giả GEMS – Lan tỏa giá trị</h2>
+    </header>
+
+    <!-- MÀN HÌNH 1: THÔNG TIN DỰ THI -->
+    <section id="info-screen" class="card" hidden>
+      <div class="facts" aria-label="Thể lệ bài thi">
+        <span id="factCount">30 câu hỏi</span>
+        <span id="factTime">120 giây mỗi câu</span>
+        <span id="factPass">Đạt từ 80%</span>
+      </div>
+      <div id="refBanner" class="ref-banner" hidden></div>
+      <h2 class="section-title">Thông tin dự thi</h2>
+      <form id="info-form" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="name">Họ và tên <span class="req">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="VD: NGUYỄN VĂN A" required maxlength="120">
+          </div>
+          <div>
+            <label for="phone">Số điện thoại <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="VD: 0912345678" required maxlength="24">
+          </div>
+          <div>
+            <label for="email">Email nhận kết quả <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="VD: tenban@gmail.com" required maxlength="160">
+            <p id="emailHint" class="hint" hidden></p>
+          </div>
+          <div>
+            <label for="zalo">Tên Zalo <span class="req">*</span></label>
+            <input id="zalo" name="zalo" type="text" placeholder="Nhập tên Zalo của bạn" required maxlength="120">
+          </div>
+          <div>
+            <label for="address">Địa chỉ (nếu có)</label>
+            <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Số nhà, Phường/Xã, Tỉnh/TP" maxlength="250">
+          </div>
+          <div>
+            <label for="usage_time">Bắt đầu dùng máy GEMS từ (nếu có)</label>
+            <input id="usage_time" name="usage_time" type="text" placeholder="Ví dụ: 01/2025" maxlength="80">
+          </div>
+          <div class="full ac-wrap">
+            <label for="ambassador_group">Nhóm Đại sứ <span class="req">*</span></label>
+            <input id="ambassador_group" name="ambassador_group" type="text" autocomplete="off"
+              placeholder="Gõ mã số hoặc tên Đại sứ để tìm nhanh (VD: 0310, Mỹ Lệ...)" required maxlength="120">
+            <div id="ambList" class="ac-list" hidden></div>
+            <p class="hint">Chọn đúng Đại sứ trong danh sách gợi ý hoặc chọn mục "Khác".</p>
+          </div>
+        </div>
+
+        <fieldset class="group">
+          <legend>Người giới thiệu (nếu có)</legend>
+          <div class="form-grid">
+            <div>
+              <label for="referrer_name">Họ và tên người giới thiệu</label>
+              <input id="referrer_name" name="referrer_name" type="text" maxlength="120">
+            </div>
+            <div>
+              <label for="referrer_phone">Số điện thoại người giới thiệu</label>
+              <input id="referrer_phone" name="referrer_phone" type="tel" maxlength="24">
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button id="startBtn" class="btn-primary" type="submit">Bắt đầu làm bài</button>
+        </div>
+        <p id="infoMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <!-- MÀN HÌNH 2: LÀM BÀI THI -->
+    <section id="test-screen" class="card" hidden>
+      <div class="meta">
+        <span id="sectionBadge" class="meta-badge"></span>
+        <span id="countLabel"></span>
+        <span id="timer" role="timer"></span>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="progress"></i></div>
+      <h2 id="question" tabindex="-1"></h2>
+      <div id="answers" class="answers" role="radiogroup" aria-label="Các phương án trả lời"></div>
+      <div class="foot">
+        <span id="selectedHint" class="selected-indicator">Chưa chọn đáp án</span>
+        <button id="nextBtn" class="btn-primary" type="button">Câu tiếp theo</button>
+      </div>
+      <p id="examMessage" class="message" role="status"></p>
+    </section>
+
+    <!-- MÀN HÌNH 3: KẾT QUẢ -->
+    <section id="result-screen" class="result-stage" aria-label="Thông báo kết quả" hidden></section>
+    <p id="systemMessage" class="message" role="status"></p>
+
+    <!-- FOOTER CHUẨN GEMS - LIMES -->
+    <footer class="gems-footer">
+      <p class="footer-brand">TẬP ĐOÀN GEMS &amp; VIỆN NGHIÊN CỨU Y HỌC SỰ SỐNG (LIMES)</p>
+      <div class="social-row">
+        <a class="social-pill" href="https://zalo.me/3283218464434473668" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#0068FF"><circle cx="12" cy="12" r="11"/><text x="12" y="16" text-anchor="middle" fill="#fff" font-size="9" font-weight="800" font-family="Arial">Zalo</text></svg>
+          <span>Zalo OA</span>
+        </a>
+        <a class="social-pill" href="https://www.facebook.com/VienNghienCuuYHocSuSong" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+          <span>Facebook</span>
+        </a>
+        <a class="social-pill" href="https://gemsgroup.com.vn/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0057B8" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>gemsgroup.com.vn</span>
+        </a>
+        <a class="social-pill" href="https://www.youtube.com/@VienYHocSuSongLIMES?sub_confirmation=1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span>YouTube LIMES</span>
+        </a>
+      </div>
+      <p style="margin:0">Hệ thống Thi Sứ giả GEMS – Kiến tạo nguồn sống xanh</p>
+    </footer>
+  </main>
+
+  <!-- POPUP TRUNG TÂM DÙNG CHUNG (CHUẨN GEMS) -->
+  <div id="gemsModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Đóng">×</button>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+      <p id="modalMsg" class="message" role="status"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CFG = window.GEMS_CONFIG || {};
+      const API_URL = String(CFG.APPS_SCRIPT_URL || "").trim();
+      const STORAGE_KEY = "gems-exam-v3";
+      const el = (id) => document.getElementById(id);
+
+      let ambassadorGroups = [];
+      let exam = null;
+      let learnerProfile = null;
+      let currentResult = null;
+      let ticker = null;
+      let submitting = false;
+      let questionUnlockAt = 0; // Khóa chống ghost-tap 350ms khi đổi câu
+      let resultResizeObserver = null;
+      window.__GEMS_LIVE_DATA_LOADED = false;
+
+      // ---------- TIỆN ÍCH ----------
+      function normalizeVN(str) {
+        return String(str || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[đĐ]/g, "d")
+          .toLowerCase()
+          .trim();
+      }
+      function upperName(str) {
+        return String(str || "").normalize("NFC").trim().replace(/\s+/g, " ").toLocaleUpperCase("vi-VN");
+      }
+      function normalizePhone(raw) {
+        let s = String(raw || "").replace(/[\s().-]/g, "").replace(/^\+?84(?=\d{9,10}$)/, "0");
+        if (/^\d{9}$/.test(s)) s = "0" + s;
+        return s;
+      }
+      function setMsg(id, text, ok = false) {
+        const node = el(id);
+        if (!node) return;
+        node.dataset.state = ok ? "ok" : "error";
+        node.textContent = String(text || "").normalize("NFC");
+      }
+      function showScreen(screenId) {
+        for (const id of ["info-screen", "test-screen", "result-screen"]) {
+          el(id).hidden = id !== screenId;
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function stopTimer() {
+        if (ticker) { clearInterval(ticker); ticker = null; }
+      }
+      function saveExam() {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(exam)); } catch (_) {}
+      }
+      function clearExam() {
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      }
+
+      // ---------- POPUP TRUNG TÂM ----------
+      function closeModal() {
+        el("gemsModal").hidden = true;
+        setMsg("modalMsg", "");
+      }
+      function openModal({ title, bodyHtml, actions = [] }) {
+        el("modalTitle").textContent = title || "Thông báo";
+        el("modalBody").innerHTML = bodyHtml || "";
+        const actWrap = el("modalActions");
+        actWrap.replaceChildren();
+        actions.forEach((a) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = a.primary ? "btn-primary" : "btn-secondary";
+          btn.textContent = a.label;
+          btn.onclick = a.onClick;
+          actWrap.appendChild(btn);
+        });
+        setMsg("modalMsg", "");
+        el("gemsModal").hidden = false;
+      }
+      el("modalClose").onclick = closeModal;
+      el("gemsModal").addEventListener("click", (e) => {
+        if (e.target === el("gemsModal")) closeModal();
+      });
+
+      // ---------- API FETCH (KHÔNG CẦN IFRAME, CHỐNG CACHE CŨ) ----------
+      async function apiGet(params) {
+        const qs = new URLSearchParams({ ...params, _t: String(Date.now()) });
+        const resp = await fetch(API_URL + "?" + qs.toString(), {
+          method: "GET",
+          cache: "no-store"
+        });
+        const data = await resp.json();
+        if (!data || data.ok === false) {
+          throw new Error((data && data.message) || "Không thể kết nối máy chủ.");
+        }
+        return data;
+      }
+
+      async function apiPost(payload) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 30000);
+        try {
+          // Dùng text/plain để vượt qua CORS preflight của Apps Script mượt mà trên mọi trình duyệt
+          const resp = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          const data = await resp.json();
+          if (!data || data.ok === false) {
+            throw new Error((data && data.message) || "Có lỗi xảy ra, vui lòng thử lại.");
+          }
+          return data;
+        } catch (err) {
+          if (err.name === "AbortError") {
+            throw new Error("Kết nối quá thời gian. Vui lòng kiểm tra mạng và thử lại.");
+          }
+          throw err;
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+
+      // ---------- NẠP DỮ LIỆU ĐẠI SỨ (SNAPSHOT + LIVE SYNC) ----------
+      function applyPublicData(data, isLive) {
+        if (!isLive && window.__GEMS_LIVE_DATA_LOADED) return;
+        if (isLive) window.__GEMS_LIVE_DATA_LOADED = true;
+        if (Array.isArray(data.groups) && data.groups.length) {
+          ambassadorGroups = data.groups;
+          applyReferralFromUrl();
+        }
+        if (data.config) {
+          if (data.config.totalQuestions) el("factCount").textContent = data.config.totalQuestions + " câu hỏi";
+          if (data.config.secondsPerQuestion) el("factTime").textContent = data.config.secondsPerQuestion + " giây mỗi câu";
+          if (data.config.passScore) el("factPass").textContent = "Đạt từ " + data.config.passScore + "%";
+          if (data.config.courseTitle) el("courseSubtitle").textContent = data.config.courseTitle;
+        }
+      }
+
+      async function loadPublicData() {
+        // 1. Nạp nhanh từ snapshot cục bộ
+        try {
+          const snapResp = await fetch("data/public_snapshot.json?v=" + Date.now(), { cache: "no-store" });
+          if (snapResp.ok) {
+            const snap = await snapResp.json();
+            applyPublicData(snap, false);
+          }
+        } catch (_) {}
+
+        // 2. Đồng bộ trực tiếp dữ liệu mới nhất từ hệ thống
+        if (API_URL) {
+          try {
+            const live = await apiGet({ action: "publicData" });
+            applyPublicData(live, true);
+          } catch (_) {}
+        }
+      }
+
+      // ---------- NHẬN DIỆN LINK MỜI GEMS (?group=...&amb=...&ref=...) ----------
+      function applyReferralFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const amb = (params.get("amb") || "").trim().toUpperCase();
+        const ref = (params.get("ref") || "").trim();
+        if (!amb && !ref) return;
+
+        let matchedGroup = "";
+        if (amb && ambassadorGroups.length) {
+          matchedGroup = ambassadorGroups.find((g) => g.toUpperCase().startsWith(amb)) ||
+            ambassadorGroups.find((g) => normalizeVN(g).includes(normalizeVN(amb))) || "";
+        }
+        const ambInput = el("ambassador_group");
+        if (matchedGroup && !ambInput.value) {
+          ambInput.value = matchedGroup;
+        }
+        if (ref && !el("referrer_name").value) {
+          el("referrer_name").value = ref;
+        }
+        if (matchedGroup || amb) {
+          const banner = el("refBanner");
+          banner.textContent = "Bạn đang truy cập qua lời mời của Đại sứ: " + (matchedGroup || amb);
+          banner.hidden = false;
+        }
+      }
+
+      // ---------- AUTOCOMPLETE NHÓM ĐẠI SỨ KHÔNG DẤU ----------
+      const ambInput = el("ambassador_group");
+      const ambList = el("ambList");
+
+      function renderAmbDropdown(query) {
+        const q = normalizeVN(query);
+        const filtered = q
+          ? ambassadorGroups.filter((g) => normalizeVN(g).includes(q))
+          : ambassadorGroups;
+        ambList.replaceChildren();
+        if (!filtered.length) {
+          ambList.hidden = true;
+          return;
+        }
+        filtered.slice(0, 60).forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ac-item";
+          btn.textContent = item;
+          btn.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            ambInput.value = item;
+            ambList.hidden = true;
+          });
+          ambList.appendChild(btn);
+        });
+        ambList.hidden = false;
+      }
+
+      ambInput.addEventListener("focus", () => renderAmbDropdown(ambInput.value));
+      ambInput.addEventListener("input", () => renderAmbDropdown(ambInput.value));
+      document.addEventListener("click", (e) => {
+        if (!ambInput.contains(e.target) && !ambList.contains(e.target)) {
+          ambList.hidden = true;
+        }
+      });
+
+      // Tự động viết HOA họ tên khi rời ô nhập & cảnh báo gõ nhầm đuôi Gmail
+      el("name").addEventListener("blur", () => {
+        if (el("name").value.trim()) el("name").value = upperName(el("name").value);
+      });
+      el("phone").addEventListener("blur", () => {
+        if (el("phone").value.trim()) el("phone").value = normalizePhone(el("phone").value);
+      });
+      el("email").addEventListener("input", () => {
+        const v = el("email").value.trim().toLowerCase();
+        const hint = el("emailHint");
+        const badDomains = ["@gmai.com", "@gmial.com", "@gnail.com", "@gmail.con", "@gmail.cm", "@gmail.co"];
+        if (badDomains.some((d) => v.endsWith(d))) {
+          hint.textContent = "Lưu ý: Có vẻ bạn gõ nhầm đuôi @gmail.com. Hãy kiểm tra lại để nhận được thư kết quả.";
+          hint.className = "hint warn";
+          hint.hidden = false;
+        } else {
+          hint.hidden = true;
+        }
+      });
+
+      // ---------- BẮT ĐẦU LÀM BÀI ----------
+      el("info-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        setMsg("infoMessage", "");
+
+        const name = upperName(el("name").value);
+        const phone = normalizePhone(el("phone").value);
+        const email = el("email").value.trim().toLowerCase();
+        const zalo = el("zalo").value.trim();
+        const address = el("address").value.trim();
+        const usage_time = el("usage_time").value.trim();
+        const ambassador_group = el("ambassador_group").value.trim();
+        const referrer_name = el("referrer_name").value.trim();
+        const referrer_phone = el("referrer_phone").value.trim() ? normalizePhone(el("referrer_phone").value) : "";
+
+        el("name").value = name;
+        el("phone").value = phone;
+
+        if (!name) return setMsg("infoMessage", "Vui lòng nhập Họ và tên.");
+        if (!/^\+?\d{8,15}$/.test(phone)) return setMsg("infoMessage", "Số điện thoại chưa đúng định dạng (VD: 0912345678).");
+        if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) return setMsg("infoMessage", "Email nhận kết quả chưa hợp lệ.");
+        if (!zalo) return setMsg("infoMessage", "Vui lòng nhập Tên Zalo.");
+        if (!ambassador_group) return setMsg("infoMessage", "Vui lòng chọn Nhóm Đại sứ.");
+
+        const btn = el("startBtn");
+        btn.disabled = true;
+        setMsg("infoMessage", "Đang khởi tạo đề thi an toàn...", true);
+
+        try {
+          const profile = { name, phone, email, zalo, address, usage_time, ambassador_group, referrer_name, referrer_phone };
+          const res = await apiPost({ action: "startExam", profile });
+          const paper = res.paper;
+          learnerProfile = profile;
+          exam = {
+            token: paper.token,
+            expiresAt: paper.expiresAt,
+            seconds: paper.seconds || 120,
+            passScore: paper.passScore || 80,
+            questions: paper.questions,
+            profile: profile,
+            index: 0,
+            answers: Array(paper.questions.length).fill(null),
+            deadline: Date.now() + (paper.seconds || 120) * 1000,
+            pending: false
+          };
+          saveExam();
+          showScreen("test-screen");
+          renderQuestion();
+        } catch (err) {
+          setMsg("infoMessage", err.message || "Không thể bắt đầu bài thi. Vui lòng thử lại.");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // ---------- HIỂN THỊ CÂU HỎI & CHỌN ĐÁP ÁN ĐƠN TRỊ TUYỆT ĐỐI ----------
+      function syncSelectedVisuals() {
+        const chosen = exam ? exam.answers[exam.index] : null;
+        const buttons = Array.from(el("answers").children);
+        buttons.forEach((btn, idx) => {
+          const isPicked = chosen === idx;
+          btn.classList.toggle("is-selected", isPicked);
+          btn.setAttribute("aria-checked", String(isPicked));
+          const radio = btn.querySelector(".opt-radio");
+          if (radio) radio.textContent = isPicked ? "✓" : "";
+        });
+        el("selectedHint").textContent = chosen !== null && chosen !== undefined
+          ? "Bạn đang chọn đáp án " + "ABCD"[chosen]
+          : "Chưa chọn đáp án";
+      }
+
+      function renderQuestion() {
+        stopTimer();
+        // Khóa chạm nhầm 350ms khi câu mới vừa hiển thị trên Zalo/iPhone
+        questionUnlockAt = Date.now() + 350;
+
+        const q = exam.questions[exam.index];
+        el("sectionBadge").textContent = String(q.section || "Kiến thức GEMS").normalize("NFC");
+        el("countLabel").textContent = "Câu " + (exam.index + 1) + "/" + exam.questions.length;
+        el("question").textContent = String(q.text || "").normalize("NFC");
+
+        const ansBox = el("answers");
+        ansBox.replaceChildren();
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option";
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", "false");
+          btn.disabled = Boolean(exam.pending);
+
+          const radio = document.createElement("span");
+          radio.className = "opt-radio";
+          radio.setAttribute("aria-hidden", "true");
+
+          const letter = document.createElement("span");
+          letter.className = "opt-letter";
+          letter.textContent = "ABCD"[idx] + ".";
+
+          const content = document.createElement("span");
+          content.className = "opt-text";
+          content.textContent = String(optText || "").normalize("NFC");
+
+          btn.append(radio, letter, content);
+
+          btn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            if (exam.pending || Date.now() < questionUnlockAt || Date.now() >= exam.deadline) return;
+            // Gán DUY NHẤT 1 đáp án và nhả focus ngay lập tức để chống dính màu trên iOS/Zalo
+            exam.answers[exam.index] = idx;
+            btn.blur();
+            syncSelectedVisuals();
+            saveExam();
+          });
+
+          ansBox.appendChild(btn);
+        });
+
+        syncSelectedVisuals();
+
+        const nextBtn = el("nextBtn");
+        nextBtn.textContent = exam.pending
+          ? "Thử nộp lại"
+          : exam.index === exam.questions.length - 1
+            ? "Hoàn thành và nộp bài"
+            : "Câu tiếp theo";
+        nextBtn.disabled = false;
+        setMsg("examMessage", "");
+
+        if (exam.pending) {
+          el("timer").textContent = "Đã làm xong";
+          el("timer").classList.remove("urgent");
+          el("progress").style.width = "0%";
+          return;
+        }
+
+        function tick() {
+          const remaining = Math.max(0, exam.deadline - Date.now());
+          const sec = Math.ceil(remaining / 1000);
+          const timerEl = el("timer");
+          timerEl.textContent = sec + " giây";
+          timerEl.classList.toggle("urgent", sec <= 15);
+          el("progress").style.width = ((remaining / (exam.seconds * 1000)) * 100) + "%";
+          if (remaining <= 0) advanceQuestion();
+        }
+        ticker = setInterval(tick, 200);
+        tick();
+      }
+
+      function advanceQuestion() {
+        if (!exam || submitting) return;
+        stopTimer();
+        if (!exam.pending && exam.index < exam.questions.length - 1) {
+          exam.index++;
+          exam.deadline = Date.now() + exam.seconds * 1000;
+          saveExam();
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        submitExam();
+      }
+
+      el("nextBtn").addEventListener("click", () => {
+        el("nextBtn").blur();
+        advanceQuestion();
+      });
+
+      async function submitExam() {
+        if (submitting || !exam) return;
+        submitting = true;
+        exam.pending = true;
+        saveExam();
+        el("nextBtn").disabled = true;
+        el("timer").textContent = "Đang nộp bài";
+        el("progress").style.width = "0%";
+        Array.from(el("answers").children).forEach((b) => (b.disabled = true));
+        setMsg("examMessage", "Đang chấm điểm và lưu kết quả...", true);
+
+        try {
+          const res = await apiPost({
+            action: "submitExam",
+            token: exam.token,
+            profile: exam.profile,
+            answers: exam.answers
+          });
+          const result = res.result;
+          if (!result || typeof result.passed !== "boolean") {
+            throw new Error("Chưa nhận được xác nhận lưu bài.");
+          }
+          clearExam();
+          showResult(result, false);
+        } catch (err) {
+          setMsg("examMessage", (err.message || "Lỗi kết nối.") + " Bài làm của bạn vẫn được giữ an toàn.");
+          el("nextBtn").textContent = "Thử nộp lại";
+          if (exam.expiresAt <= Date.now() || /bộ đề đã cập nhật/.test(String(err.message))) {
+            el("nextBtn").textContent = "Bắt đầu lượt thi mới";
+            el("nextBtn").onclick = () => {
+              el("nextBtn").onclick = advanceQuestion;
+              resetExam();
+            };
+          }
+        } finally {
+          submitting = false;
+          el("nextBtn").disabled = false;
+        }
+      }
+
+      function resetExam() {
+        stopTimer();
+        clearExam();
+        exam = null;
+        currentResult = null;
+        setMsg("systemMessage", "");
+        setMsg("infoMessage", "");
+        showScreen("info-screen");
+      }
+
+      // ---------- CHIA SẺ KẾT QUẢ QUA POPUP TRUNG TÂM ----------
+      function openShareModal() {
+        const p = learnerProfile || {};
+        const r = currentResult || {};
+        const ref = (p.referrer_name || p.referrer_phone)
+          ? [p.referrer_name, p.referrer_phone].filter(Boolean).join(" – ")
+          : "Không";
+        const text = [
+          "KẾT QUẢ BÀI THI SỨ GIẢ GEMS",
+          "Họ và tên: " + upperName(r.name || p.name),
+          "Zalo: " + (p.zalo || ""),
+          "Nhóm Đại sứ: " + (p.ambassador_group || ""),
+          "Điểm: " + r.score + "/100 – ĐẠT YÊU CẦU",
+          "Người giới thiệu: " + ref,
+          "",
+          "Kính nhờ Đại sứ hỗ trợ xét cấp chứng nhận Sứ giả GEMS."
+        ].join("\n").normalize("NFC");
+
+        openModal({
+          title: "Gửi kết quả cho Đại sứ",
+          bodyHtml: '<p style="margin:0 0 10px">Sao chép nội dung bên dưới và gửi kèm ảnh kết quả cho Đại sứ để được hỗ trợ xét cấp chứng nhận.</p>' +
+            '<textarea id="shareTextArea" class="modal-textarea" readonly></textarea>',
+          actions: [
+            {
+              label: "Sao chép nội dung",
+              primary: true,
+              onClick: async () => {
+                const ta = el("shareTextArea");
+                try {
+                  await navigator.clipboard.writeText(ta.value);
+                  setMsg("modalMsg", "Đã sao chép kết quả thành công!", true);
+                } catch (_) {
+                  ta.focus();
+                  ta.select();
+                  setMsg("modalMsg", "Vui lòng nhấn giữ ô nội dung và chọn Sao chép.");
+                }
+              }
+            },
+            { label: "Đóng", primary: false, onClick: closeModal }
+          ]
+        });
+        el("shareTextArea").value = text;
+      }
+
+      // ---------- THẺ KẾT QUẢ 576 x 723 & TẢI ẢNH PNG ----------
+      function sizeResultCard() {
+        const viewport = el("result-screen").querySelector(".result-viewport");
+        const art = viewport && viewport.firstElementChild;
+        if (!art) return;
+        const width = viewport.getBoundingClientRect().width;
+        if (width > 0) {
+          const scale = Math.min(1, width / 576);
+          art.style.transform = "scale(" + scale + ")";
+          viewport.style.height = (723 * scale) + "px";
+        }
+        for (const sel of [".result-course", ".result-name"]) {
+          const node = art.querySelector(sel);
+          if (!node) continue;
+          node.style.fontSize = (sel === ".result-name" ? 27 : 23) + "px";
+          let sz = parseFloat(node.style.fontSize);
+          while (sz > 12 && (node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1)) {
+            node.style.fontSize = (--sz) + "px";
+          }
+        }
+      }
+
+      async function downloadResultImage() {
+        if (!currentResult) return;
+        const btn = el("downloadResult");
+        btn.disabled = true;
+        setMsg("systemMessage", "Đang tạo ảnh kết quả sắc nét...", true);
+        try {
+          const logo = new Image();
+          await new Promise((resolve, reject) => {
+            logo.onload = resolve;
+            logo.onerror = () => reject(new Error("logo"));
+            logo.src = "assets/logo_gems_goc.png";
+          });
+          const canvas = document.createElement("canvas");
+          canvas.width = 576;
+          canvas.height = 723;
+          const ctx = canvas.getContext("2d");
+          const font = "'Be Vietnam Pro', Arial, Helvetica, sans-serif";
+          const name = upperName(currentResult.name || (learnerProfile && learnerProfile.name));
+          const courseTitle = el("courseSubtitle").textContent || "Sứ giả GEMS – Lan tỏa giá trị";
+
+          function rounded(x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+          }
+          function drawText(val, y, size, color = "#173454", weight = "800", x = 288) {
+            ctx.font = weight + " " + size + "px " + font;
+            ctx.fillStyle = color;
+            ctx.textAlign = "center";
+            ctx.fillText(String(val).normalize("NFC"), x, y);
+          }
+          function fitText(val, center, width, height, size, color) {
+            let rows;
+            for (; size >= 12; size--) {
+              ctx.font = "900 " + size + "px " + font;
+              rows = [];
+              let row = "";
+              for (const word of String(val).split(/\s+/)) {
+                const next = row ? row + " " + word : word;
+                if (ctx.measureText(next).width > width && row) { rows.push(row); row = word; }
+                else row = next;
+              }
+              if (row) rows.push(row);
+              if (rows.length * size * 1.15 <= height) break;
+            }
+            const step = size * 1.15;
+            const start = center - ((rows.length - 1) * step) / 2 + size * 0.35;
+            rows.forEach((r, i) => drawText(r, start + i * step, size, color, "900"));
+          }
+
+          ctx.fillStyle = "#edfaff";
+          ctx.fillRect(0, 0, 576, 723);
+          rounded(16, 12, 544, 699, 20);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = "#b7e5f5";
+          ctx.stroke();
+
+          ctx.save();
+          rounded(16, 12, 544, 699, 20);
+          ctx.clip();
+          ctx.beginPath();
+          ctx.moveTo(18, 34); ctx.quadraticCurveTo(18, 14, 36, 14);
+          ctx.lineTo(540, 14); ctx.quadraticCurveTo(558, 14, 558, 34);
+          ctx.lineWidth = 4; ctx.strokeStyle = "#D7AE4D"; ctx.stroke();
+          ctx.restore();
+
+          ctx.drawImage(logo, 233, 28, 110, 110);
+          drawText("TẬP ĐOÀN GEMS", 164, 20, "#173454");
+          drawText("THÔNG BÁO KẾT QUẢ", 209, 31, "#bd922c", "900");
+          drawText("BÀI THI CUỐI KHÓA SỨ GIẢ GEMS", 237, 19, "#173454");
+          fitText(courseTitle, 275, 500, 46, 23, "#214bff");
+          drawText(currentResult.passed ? "Chúc mừng Quý học viên!" : "Quý học viên chưa đạt", 322, 25, "#075a91", "900");
+          fitText(name, 354, 500, 44, 27, "#173454");
+
+          const pct = Number(currentResult.score) || 0;
+          ctx.save();
+          ctx.shadowColor = "#89d7f955"; ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(288, 452, 67, 0, 2 * Math.PI);
+          ctx.lineWidth = 11; ctx.strokeStyle = "#d6f3ff"; ctx.stroke();
+          ctx.restore();
+          if (pct > 0) {
+            ctx.beginPath();
+            ctx.arc(288, 452, 67, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * Math.min(100, pct) / 100);
+            ctx.strokeStyle = "#89d7f9"; ctx.lineWidth = 11; ctx.stroke();
+          }
+          const scoreSize = pct >= 100 ? 46 : 55;
+          drawText(pct + "%", 471, scoreSize, "#1C00CC", "900");
+          drawText(currentResult.right + "/" + currentResult.total + " câu đúng", 553, 19);
+          drawText("Yêu cầu đạt từ 80%", 578, 15, "#173454", "500");
+
+          const label = currentResult.passed ? "ĐẠT YÊU CẦU" : "CHƯA ĐẠT YÊU CẦU";
+          const bw = currentResult.passed ? 248 : 316;
+          rounded((576 - bw) / 2, 591, bw, 43, 22);
+          ctx.fillStyle = "#d7f3ff"; ctx.fill();
+          const ix = (576 - bw) / 2 + 29;
+          ctx.beginPath(); ctx.arc(ix, 612.5, 14, 0, 2 * Math.PI);
+          ctx.fillStyle = "#164dff"; ctx.fill();
+          if (currentResult.passed) {
+            ctx.beginPath(); ctx.moveTo(ix - 6, 612); ctx.lineTo(ix - 1, 617); ctx.lineTo(ix + 7, 608);
+            ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke();
+          } else {
+            drawText("!", 620, 20, "#fff", "800", ix);
+          }
+          drawText(label, 620, 20, currentResult.passed ? "#194af7" : "#075a91", "900", 305);
+
+          const blob = await new Promise((res, rej) => canvas.toBlob((v) => v ? res(v) : rej(new Error("blob")), "image/png"));
+          const url = URL.createObjectURL(blob);
+          const safe = normalizeVN(name).toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60) || "HOC_VIEN";
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "GEMS_KET_QUA_SU_GIA_" + safe + ".png";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          setMsg("systemMessage", "Ảnh kết quả đã được tải về thiết bị.", true);
+        } catch (_) {
+          setMsg("systemMessage", "Chưa tải được ảnh trực tiếp. Bạn có thể chụp màn hình thẻ kết quả trên.");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function showResult(r, isReceiptMode) {
+        currentResult = r;
+        stopTimer();
+        showScreen("result-screen");
+        const box = el("result-screen");
+        box.replaceChildren();
+
+        const mk = (tag, cls, txt) => {
+          const n = document.createElement(tag);
+          n.className = cls;
+          if (txt !== undefined) n.textContent = txt;
+          return n;
+        };
+
+        const viewport = mk("div", "result-viewport");
+        const art = mk("div", "result-artboard");
+        art.appendChild(mk("div", "result-frame"));
+        viewport.appendChild(art);
+
+        const logo = mk("img", "result-logo");
+        logo.src = "assets/logo_gems_goc.png";
+        logo.alt = "Logo GEMS";
+
+        const scoreEl = mk("div", "score");
+        const pct = Math.min(100, Math.max(0, Number(r.score) || 0));
+        scoreEl.style.setProperty("--score-angle", (pct * 3.6) + "deg");
+        scoreEl.appendChild(mk("span", "score-value", pct + "%"));
+        if (pct >= 100) scoreEl.classList.add("score-small");
+
+        const statusEl = mk("p", "result-status");
+        statusEl.append(
+          mk("span", "result-check", r.passed ? "✓" : "!"),
+          mk("span", "", r.passed ? "ĐẠT YÊU CẦU" : "CHƯA ĐẠT YÊU CẦU")
+        );
+
+        const dlBtn = mk("button", "result-download");
+        dlBtn.id = "downloadResult";
+        dlBtn.type = "button";
+        dlBtn.textContent = "Tải ảnh kết quả";
+        dlBtn.onclick = downloadResultImage;
+
+        art.append(
+          logo,
+          mk("p", "result-brand", "TẬP ĐOÀN GEMS"),
+          mk("p", "result-title", "THÔNG BÁO KẾT QUẢ"),
+          mk("p", "result-level", "BÀI THI CUỐI KHÓA SỨ GIẢ GEMS"),
+          mk("p", "result-course", el("courseSubtitle").textContent || "Sứ giả GEMS – Lan tỏa giá trị"),
+          mk("h2", "result-greeting", r.passed ? "Chúc mừng Quý học viên!" : "Quý học viên chưa đạt"),
+          mk("p", "result-name", upperName(r.name || (learnerProfile && learnerProfile.name))),
+          scoreEl,
+          mk("p", "result-detail", r.right + "/" + r.total + " câu đúng"),
+          mk("p", "result-threshold", "Yêu cầu đạt từ 80%"),
+          statusEl,
+          dlBtn
+        );
+
+        const support = mk("div", "result-support");
+        if (!isReceiptMode) {
+          support.appendChild(mk("p", "result-note", "Bài thi đã được lưu thành công. Hệ thống sẽ gửi bản sao kết quả về email của bạn trong ít phút."));
+          const row = mk("div", "result-btn-row");
+          if (r.passed) {
+            const shareBtn = mk("button", "btn-primary", "Sao chép gửi Đại sứ");
+            shareBtn.type = "button";
+            shareBtn.onclick = openShareModal;
+            row.appendChild(shareBtn);
+          }
+          const againBtn = mk("button", "btn-secondary", "Làm bài lại");
+          againBtn.type = "button";
+          againBtn.onclick = resetExam;
+          row.appendChild(againBtn);
+          support.appendChild(row);
+        }
+
+        box.append(viewport, support);
+        if (resultResizeObserver) resultResizeObserver.disconnect();
+        if (typeof ResizeObserver !== "undefined") {
+          resultResizeObserver = new ResizeObserver(sizeResultCard);
+          resultResizeObserver.observe(viewport);
+        }
+        sizeResultCard();
+      }
+      window.addEventListener("resize", sizeResultCard);
+
+      // ---------- KHỞI TẠO TRANG ----------
+      async function init() {
+        await loadPublicData();
+        const params = new URLSearchParams(window.location.search);
+        const receiptId = (params.get("ketqua") || "").trim();
+
+        if (receiptId) {
+          setMsg("systemMessage", "Đang tải kết quả bài thi...", true);
+          try {
+            const res = await apiGet({ action: "ketqua", id: receiptId });
+            setMsg("systemMessage", "");
+            learnerProfile = { name: res.result.name };
+            showResult(res.result, true);
+          } catch (err) {
+            setMsg("systemMessage", err.message || "Không tìm thấy kết quả cho liên kết này.");
+          }
+          return;
+        }
+
+        // Kiểm tra phiên làm bài chưa hoàn tất (hỏi rõ bằng Popup, không tự ý khôi phục mù mờ!)
+        let saved = null;
+        try { saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null"); } catch (_) {}
+        if (saved && saved.profile && Array.isArray(saved.questions) && saved.questions.length && (saved.pending || saved.expiresAt > Date.now())) {
+          el("info-screen").hidden = false;
+          openModal({
+            title: "Phát hiện bài thi chưa hoàn tất",
+            bodyHtml: "Bạn đang làm dở bài thi (đến câu <strong>" + (saved.index + 1) + "/" + saved.questions.length + "</strong>). Bạn muốn tiếp tục bài cũ hay làm mới hoàn toàn?",
+            actions: [
+              {
+                label: "Tiếp tục làm bài",
+                primary: true,
+                onClick: () => {
+                  closeModal();
+                  exam = saved;
+                  learnerProfile = saved.profile;
+                  showScreen("test-screen");
+                  renderQuestion();
+                  if (exam.pending) submitExam();
+                }
+              },
+              {
+                label: "Làm lượt thi mới",
+                primary: false,
+                onClick: () => {
+                  closeModal();
+                  resetExam();
+                }
+              }
+            ]
+          });
+        } else {
+          clearExam();
+          el("info-screen").hidden = false;
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
