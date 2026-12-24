@@ -1,0 +1,88 @@
+name: Sync GEMS Exam Snapshot
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch live publicData from Apps Script
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data
+
+          API_URL=$(python3 - << 'PY'
+          import re, pathlib
+          cfg = pathlib.Path("config.js").read_text(encoding="utf-8")
+          m = re.search(r"""APPS_SCRIPT_URL\s*:\s*['"]([^'"]+)['"]""", cfg)
+          print(m.group(1).strip() if m else "")
+          PY
+          )
+
+          if [ -z "$API_URL" ]; then
+            echo "::warning::Không tìm thấy APPS_SCRIPT_URL trong config.js"
+            exit 0
+          fi
+
+          TMP_FILE="data/public_snapshot.tmp.json"
+          trap 'rm -f "$TMP_FILE"' EXIT
+
+          if ! curl -fsSL --retry 2 --max-time 30 "${API_URL}?action=publicData&_t=$(date +%s)" -o "$TMP_FILE"; then
+            echo "::warning::Không thể tải dữ liệu từ Apps Script (kiểm tra quyền Bất kỳ ai hoặc kết nối mạng)."
+            exit 0
+          fi
+
+          python3 - "$TMP_FILE" << 'PY'
+          import json, pathlib, sys
+
+          tmp_path = pathlib.Path(sys.argv[1])
+          snap_path = pathlib.Path("data/public_snapshot.json")
+
+          try:
+              live = json.loads(tmp_path.read_text(encoding="utf-8"))
+          except Exception as exc:
+              print(f"::warning::Phản hồi từ Apps Script không phải JSON hợp lệ (kiểm tra quyền Bất kỳ ai): {exc}")
+              sys.exit(0)
+
+          if not isinstance(live, dict) or live.get("ok") is not True or not isinstance(live.get("groups"), list) or len(live["groups"]) == 0:
+              print("::warning::Dữ liệu publicData thiếu ok=true hoặc danh sách groups rỗng, giữ nguyên snapshot cũ.")
+              sys.exit(0)
+
+          new_core = {"groups": live["groups"], "config": live.get("config", {})}
+          if snap_path.exists():
+              try:
+                  old = json.loads(snap_path.read_text(encoding="utf-8"))
+                  old_core = {"groups": old.get("groups"), "config": old.get("config", {})}
+                  if old_core == new_core:
+                      print("Dữ liệu không thay đổi, bỏ qua commit.")
+                      sys.exit(0)
+              except Exception:
+                  pass
+
+          snap_path.write_text(json.dumps(live, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Đã cập nhật data/public_snapshot.json ({len(live['groups'])} nhóm Đại sứ).")
+          PY
+
+      - name: Commit updated snapshot if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "$(git status --porcelain data/public_snapshot.json)" ]; then
+            git config user.name "GEMS Sync Bot"
+            git config user.email "bot@gemsgroup.com.vn"
+            git add data/public_snapshot.json
+            git commit -m "chore: auto-sync GEMS ambassador groups snapshot"
+            git push
+          else
+            echo "Không có thay đổi để commit."
+          fi
