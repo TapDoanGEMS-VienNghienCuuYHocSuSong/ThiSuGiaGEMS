@@ -730,6 +730,16 @@
         if (/^\d{9}$/.test(s)) s = "0" + s;
         return s;
       }
+      const SU_GIA_CODE_REGEX = /^(?:\d{2}|\d{4})SG[A-Z]{2,50}$/;
+      function buildSuGiaCode(ambassadorGroup, fullName) {
+        const grp = String(ambassadorGroup || "").trim().toUpperCase();
+        const m4 = grp.match(/^(\d{4})/);
+        const m2 = grp.match(/^(\d{2})/);
+        const prefix = m4 ? m4[1] : (m2 ? m2[1] : "");
+        const cleanName = normalizeVN(fullName).toUpperCase().replace(/[^A-Z]/g, "");
+        if (!prefix || !cleanName) return "";
+        return prefix + "SG" + cleanName;
+      }
       function setMsg(id, text, ok = false) {
         const node = el(id);
         if (!node) return;
@@ -862,8 +872,10 @@
 
         let matchedGroup = "";
         if (amb && ambassadorGroups.length) {
-          matchedGroup = ambassadorGroups.find((g) => g.toUpperCase().startsWith(amb)) ||
-            ambassadorGroups.find((g) => normalizeVN(g).includes(normalizeVN(amb))) || "";
+          const sgMatch = amb.match(/^(\d{4}|\d{2})SG([A-Z]+)$/);
+          const lookupKey = sgMatch ? sgMatch[1] : amb;
+          matchedGroup = ambassadorGroups.find((g) => g.toUpperCase().startsWith(lookupKey)) ||
+            ambassadorGroups.find((g) => normalizeVN(g).includes(normalizeVN(lookupKey))) || "";
         }
         const ambInput = el("ambassador_group");
         if (matchedGroup && !ambInput.value) {
@@ -1162,16 +1174,18 @@
         const ref = (p.referrer_name || p.referrer_phone)
           ? [p.referrer_name, p.referrer_phone].filter(Boolean).join(" – ")
           : "Không";
+        const suGiaCode = buildSuGiaCode(p.ambassador_group, r.name || p.name);
         const text = [
           "KẾT QUẢ BÀI THI SỨ GIẢ GEMS",
           "Họ và tên: " + upperName(r.name || p.name),
+          suGiaCode ? ("Mã Sứ giả (quy tắc mới): " + suGiaCode) : "",
           "Zalo: " + (p.zalo || ""),
           "Nhóm Đại sứ: " + (p.ambassador_group || ""),
           "Điểm: " + r.score + "/100 – ĐẠT YÊU CẦU",
           "Người giới thiệu: " + ref,
           "",
           "Kính nhờ Đại sứ hỗ trợ xét cấp chứng nhận Sứ giả GEMS."
-        ].join("\n").normalize("NFC");
+        ].filter((line, idx, arr) => line !== "" || idx === arr.length - 2).join("\n").normalize("NFC");
 
         openModal({
           title: "Gửi kết quả cho Đại sứ",

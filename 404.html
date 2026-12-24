@@ -8,7 +8,8 @@
     (function () {
       var path = window.location.pathname || "/";
       var search = window.location.search || "";
-      var match = path.match(/\/(\d{2}GEMS)\/([A-Z0-9-]{4,18})(?:\/ref=([^/?#]*))?/i);
+      // Hỗ trợ cả Mã Đại sứ (0310DS), Mã vé (DDKH-0001) và Mã Sứ giả mới (0310SGPHAMTHIHONGGIANG)
+      var match = path.match(/\/(\d{2}GEMS)\/([A-Z0-9-]{4,60})(?:\/ref=([^/?#]*))?/i);
       if (match) {
         var idx = path.indexOf(match[0]);
         var base = path.slice(0, idx) + "/";
